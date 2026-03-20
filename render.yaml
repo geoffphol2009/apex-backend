@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: apex-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ALPHA_VANTAGE_KEY
+        sync: false
+      - key: ALPACA_KEY
+        sync: false
+      - key: ALPACA_SECRET
+        sync: false
+      - key: ALPACA_MODE
+        value: paper
